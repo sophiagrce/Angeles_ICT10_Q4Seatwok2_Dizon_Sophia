@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+    
+        body { 
+            text-align: center;
+            background-color: #fff0f5; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background-color: white;
+            width: 500px; 
+            padding: 40px; 
+            border: 2px solid #ffb6c1;
+            border-radius: 15px;
+        }
+
+        input { 
+            display: block; 
+            margin: 15px auto; 
+            padding: 10px; 
+            width: 80%;    
+            border: 1px solid #ffb6c1;
+        }
+
+        button {
+            background-color: #ffb6c1;
+            border: 1px solid #ff8da1;
+            color: white;
+            padding: 10px 30px; 
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        #output {
+            color: #ff69b4;
+            margin-top: 20px;
+            font-family: sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2 style="color: #ff8da1; font-family: sans-serif;">Classmate Registry</h2>
+        <input id="name" placeholder="Name">
+        <input id="sec" placeholder="Section">
+        <input id="sub" placeholder="Subject">
+        <button onclick="add()">Enter</button> <div id="output"></div>
+    </div>
+
+    <script>
+        class Classmate {
+            constructor(name, section, subject) {
+                this.name = name;
+                this.section = section;
+                this.subject = subject;
+            }
+
+            intro() {
+                return "I am " + this.name + " from " + this.section + ". I like " + this.subject;
+            }
+        }
+
+        let students = [];
+
+        function add() {
+            let n = document.getElementById("name").value;
+            let s = document.getElementById("sec").value;
+            let f = document.getElementById("sub").value;
+
+            let person = new Classmate(n, s, f);
+            students.push(person);
+
+            let out = document.getElementById("output");
+            out.innerHTML = out.innerHTML + "<p>" + person.intro() + "</p>";
+        }
+    </script>
+
+</body>
+</html>
